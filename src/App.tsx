@@ -67,6 +67,7 @@ interface CaseStep {
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Docs', href: '#docs' },
+  { label: 'Guide', href: '#guide' },
   { label: 'Skills', href: '#skills' },
   { label: 'News', href: '#news' },
   { label: 'Packages', href: '#packages' },
@@ -433,6 +434,61 @@ const communityLinks = [
   { label: 'Discord', href: 'https://discord.gg/type1skills' },
 ];
 
+const userGuideHref =
+  'https://github.com/vibelibs/type1skills/blob/main/docs/USER_GUIDE.md';
+
+const guideSteps: CaseStep[] = [
+  {
+    title: 'Install the harness',
+    text: 'Use curl, npm, pnpm, or bun — no account required — then confirm with type1skills --version.',
+  },
+  {
+    title: 'Activate a pack',
+    text: 'From your project root, run type1skills install @type1skills/spark for the full lane, or one stage pack.',
+  },
+  {
+    title: 'Add a plugin (optional)',
+    text: 'Run type1skills plugin install @type1skills/skill-matrix for usage and token observability.',
+  },
+  {
+    title: 'Run your first session',
+    text: 'Start type1skills, pick a model, and let the decision spine classify every irreversible step.',
+  },
+];
+
+const cliReference: Array<{ command: string; text: string }> = [
+  {
+    command: 'type1skills install <package>',
+    text: 'Activate a bundled skill pack in .type1skills/skills.',
+  },
+  {
+    command: 'type1skills plugin install <package>',
+    text: 'Install a bundled plugin in .type1skills/plugins.',
+  },
+  {
+    command: 'type1skills plugin list',
+    text: 'Show the bundled plugins you can install.',
+  },
+  {
+    command: 'type1skills --version',
+    text: 'Print the installed version.',
+  },
+  {
+    command: 'type1skills help',
+    text: 'Show the full command list.',
+  },
+];
+
+const guideFileLayout = `my-project/
+└── .type1skills/
+    ├── skills/                 # install <package>
+    │   ├── spark-to-ship.md
+    │   ├── review.md
+    │   └── …
+    └── plugins/                # plugin install <package>
+        └── skill-matrix/
+            └── plugin.json`;
+
 function App() {
   const [activeInstall, setActiveInstall] = useState<InstallId>('curl');
   const [themeMode, setThemeMode] = useState<ThemeMode>('auto');
@@ -545,6 +601,67 @@ function App() {
               when to move fast, when to ask for stronger evidence, and when to preserve a
               reversible path. Free to use, free to extend, and free to ship.
             </p>
+          </div>
+        </section>
+
+        <section className="section guide-section" id="guide" aria-labelledby="guide-title">
+          <div className="section-heading">
+            <p className="eyebrow">User Guide</p>
+            <h2 id="guide-title">From install to your first audited run.</h2>
+            <p>
+              Install the harness, activate the pack your repo needs, add a plugin, and run.
+              The full reference lives in{' '}
+              <a href={userGuideHref}>USER_GUIDE.md</a>.
+            </p>
+          </div>
+
+          <div className="guide-block">
+            <h3>1 · Install &amp; verify</h3>
+            <div className="package-command">
+              <code>curl -fsSL https://www.type1skills.com/install.sh | sh</code>
+              <code>npm install -g https://github.com/vibelibs/type1skills/archive/refs/heads/main.tar.gz</code>
+              <code>type1skills --version</code>
+            </div>
+          </div>
+
+          <div className="guide-block">
+            <h3>2 · Your first run</h3>
+            <ol className="case-flow-grid guide-steps">
+              {guideSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <h4>{step.title}</h4>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="guide-cols">
+            <div className="guide-block">
+              <h3>CLI reference</h3>
+              <dl className="guide-cli">
+                {cliReference.map((item) => (
+                  <div key={item.command}>
+                    <dt>
+                      <code>{item.command}</code>
+                    </dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="guide-block">
+              <h3>Where files land</h3>
+              <p className="guide-note">
+                Everything is local to the project you run it in — no global or home-directory
+                state. Commit <code>.type1skills/</code> to share the exact setup with your team.
+              </p>
+              <pre className="guide-tree">
+                <code>{guideFileLayout}</code>
+              </pre>
+            </div>
           </div>
         </section>
 
@@ -914,6 +1031,7 @@ session: preserved`}
               </a>
             ))}
             <a href="#docs">Docs</a>
+            <a href="#guide">Guide</a>
             <a href="#packages">Packages</a>
             <a href="#models">Models</a>
           </div>
