@@ -1,0 +1,95 @@
+{
+  "_comment": "Single source for the Type1Skills pack catalog. Edit here, then run `npm run packs:build`. The generated packs.json is read by bin/type1skills.cjs (install/plugin) and src/App.tsx (skill matrix + plugins). Skill bodies ship from skills/ and plugins/ and must stay project-agnostic; the build step verifies that.",
+  "skills": [
+    {
+      "name": "spark-to-ship",
+      "file": "spark-to-ship.md",
+      "stage": "Full pipeline",
+      "package": "@type1skills/spark",
+      "featured": true,
+      "description": "Install the full operating lane: ideation, debate, approval, implementation, closeout, review, and release."
+    },
+    {
+      "name": "new-ideas",
+      "file": "new-ideas.md",
+      "stage": "IDEAS",
+      "package": "@type1skills/ideas",
+      "description": "Turn rough market signals into ranked product bets with Type 1 risk notes attached."
+    },
+    {
+      "name": "cook-idea",
+      "file": "cook-idea.md",
+      "stage": "INCUBATING",
+      "package": "@type1skills/incubator",
+      "description": "Run an optimistic versus cautious debate before a shiny idea starts consuming roadmap."
+    },
+    {
+      "name": "approve-incubating",
+      "file": "approve-incubating.md",
+      "stage": "APPROVING",
+      "package": "@type1skills/approval",
+      "description": "Promote a proven idea into acceptance criteria, owner-ready TODOs, and a reversible first step."
+    },
+    {
+      "name": "solve-next-todo",
+      "file": "solve-next-todo.md",
+      "stage": "TODO",
+      "package": "@type1skills/todo",
+      "description": "Pick the next meaningful task, ship the smallest credible slice, and prove it with focused tests."
+    },
+    {
+      "name": "closeout-enforcer",
+      "file": "closeout-enforcer.md",
+      "stage": "DOING",
+      "package": "@type1skills/closeout",
+      "description": "Force the last mile: verification evidence, docs impact, graph sync, and handoff clarity."
+    },
+    {
+      "name": "review",
+      "file": "review.md",
+      "stage": "DONE",
+      "package": "@type1skills/review",
+      "description": "Put a reviewer in the loop that hunts regressions, missing tests, and irreversible mistakes first."
+    },
+    {
+      "name": "release-enforcer",
+      "file": "release-enforcer.md",
+      "stage": "DONE",
+      "package": "@type1skills/release",
+      "description": "Turn verified work into a release path: source control, CI gates, deploy handoff, and rollback notes."
+    }
+  ],
+  "packs": {
+    "@type1skills/spark": [
+      "spark-to-ship.md",
+      "new-ideas.md",
+      "cook-idea.md",
+      "approve-incubating.md",
+      "solve-next-todo.md",
+      "closeout-enforcer.md",
+      "review.md",
+      "release-enforcer.md"
+    ],
+    "@type1skills/ideas": ["new-ideas.md"],
+    "@type1skills/incubator": ["cook-idea.md"],
+    "@type1skills/approval": ["approve-incubating.md"],
+    "@type1skills/todo": ["solve-next-todo.md"],
+    "@type1skills/closeout": ["closeout-enforcer.md"],
+    "@type1skills/review": ["review.md"],
+    "@type1skills/release": ["release-enforcer.md"]
+  },
+  "plugins": [
+    {
+      "package": "@type1skills/ideas-radar",
+      "dir": "ideas-radar",
+      "name": "Ideas Radar",
+      "description": "A static innovation cockpit for accepted, incubating, inbox, and rejected ideas."
+    },
+    {
+      "package": "@type1skills/skill-matrix",
+      "dir": "skill-matrix",
+      "name": "Skill Matrix",
+      "description": "Skill usage, usefulness, runtime pressure, and token consumption per skill."
+    }
+  ]
+}
